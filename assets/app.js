@@ -473,7 +473,7 @@
       const endTime=formatPromoTime(c.end);
       const when=[date, [startTime,endTime].filter(Boolean).join(" – ")].filter(Boolean).join(" · ");
       return `<a class="course-card" href="${esc(c.url||"https://www.unipop.lu/")}" target="_blank" rel="noopener noreferrer" aria-label="${esc(c.title)}">
-        <div class="card-art" ${background}><span class="art-number" aria-hidden="true">${String(i+1).padStart(2,"0")}</span></div>
+        <div class="card-art" ${background}></div>
         <div class="card-body">
           <span class="category-pill">Dernières places disponibles</span>
           <div class="card-title">${esc(c.title)}</div>
