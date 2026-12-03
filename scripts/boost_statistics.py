@@ -9,7 +9,9 @@ def request(url, data=None, headers=None):
     req=urllib.request.Request(url, data=None if data is None else json.dumps(data).encode(), headers=headers or {})
     with urllib.request.urlopen(req, timeout=60) as r:
         raw=r.read(); return json.loads(raw) if raw else None
-headers={'apikey':key,'Authorization':'Bearer '+key,'Content-Type':'application/json','Prefer':'resolution=ignore-duplicates,return=minimal'}
+headers={'apikey':key,'Content-Type':'application/json','Prefer':'resolution=ignore-duplicates,return=minimal'}
+if not key.startswith('sb_secret_'):
+    headers['Authorization']='Bearer '+key
 def pick(c, keys, fallback=None):
     return next((c[k] for k in keys if k in c and c[k] is not None and c[k]!=''),fallback)
 def ident(c):
